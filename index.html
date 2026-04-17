@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>САК — Цифровой директор для вашей клиники</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#ffffff;
+  --bg2:#f7f6f3;
+  --bg3:#f0efe9;
+  --text:#1a1a1a;
+  --text2:#555;
+  --text3:#888;
+  --border:#e0ddd6;
+  --blue:#1a4fbb;
+  --blue-bg:#eef4ff;
+  --blue-light:#deeaff;
+  --teal:#0a6b50;
+  --teal-bg:#e2f4ee;
+  --red:#b52a2a;
+  --red-bg:#fff0f0;
+  --amber:#7a4800;
+  --amber-bg:#fff5e0;
+  --green:#1a6b3a;
+  --green-bg:#edfaf3;
+  --radius:10px;
+  --radius-lg:14px;
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;font-size:15px}
+a{color:var(--blue);text-decoration:none}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:0 24px}
+.nav-inner{max-width:1000px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:56px}
+.nav-logo{display:flex;align-items:center;gap:10px}
+.nav-logo-badge{width:32px;height:32px;background:var(--blue);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.03em}
+.nav-logo-name{font-size:15px;font-weight:600;color:var(--text)}
+.nav-links{display:flex;gap:24px}
+.nav-links a{font-size:13px;color:var(--text2);transition:color .15s}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{background:var(--blue);color:#fff;border:none;padding:8px 18px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;transition:opacity .15s}
+.nav-cta:hover{opacity:.88}
+
+/* SECTIONS */
+section{padding:72px 24px}
+.container{max-width:1000px;margin:0 auto}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+h1{font-size:clamp(28px,4vw,46px);font-weight:700;line-height:1.2;color:var(--text);margin-bottom:16px}
+h2{font-size:clamp(22px,3vw,34px);font-weight:600;line-height:1.25;color:var(--text);margin-bottom:12px}
+h3{font-size:18px;font-weight:600;color:var(--text);margin-bottom:8px}
+.subtitle{font-size:17px;color:var(--text2);line-height:1.65;max-width:640px}
+
+/* HERO */
+#hero{background:var(--bg);padding-top:80px;padding-bottom:80px}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.hero-highlight{display:inline-block;background:var(--blue-bg);color:var(--blue);font-size:13px;font-weight:500;padding:4px 12px;border-radius:20px;margin-bottom:14px}
+.hero-actions{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.btn-primary{background:var(--blue);color:#fff;border:none;padding:12px 24px;border-radius:var(--radius);font-size:14px;font-weight:500;cursor:pointer;transition:opacity .15s}
+.btn-primary:hover{opacity:.88}
+.btn-secondary{background:transparent;color:var(--text2);border:1px solid var(--border);padding:12px 24px;border-radius:var(--radius);font-size:14px;font-weight:500;cursor:pointer;transition:all .15s}
+.btn-secondary:hover{border-color:var(--text3);color:var(--text)}
+.hero-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden}
+.hero-card-header{background:var(--blue);padding:14px 18px;display:flex;align-items:center;gap:8px}
+.hero-card-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.4)}
+.hero-card-title{color:#fff;font-size:13px;font-weight:500}
+.hero-card-body{padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.tg-msg{background:#fff;border-radius:var(--radius);padding:10px 12px;border:1px solid var(--border)}
+.tg-from{font-size:10px;color:var(--text3);margin-bottom:4px}
+.tg-text{font-size:12px;color:var(--text2);line-height:1.5}
+.tg-text b{color:var(--text);font-weight:500}
+.tg-text .good{color:var(--teal)}
+.tg-text .bad{color:var(--red)}
+.tg-time{font-size:10px;color:var(--text3);text-align:right;margin-top:4px}
+
+/* PAIN */
+#pain{background:var(--bg2)}
+.pain-intro{font-size:17px;color:var(--text2);margin-bottom:40px;max-width:600px;line-height:1.65}
+.pain-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.pain-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:18px 20px;position:relative}
+.pain-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--red);border-radius:3px 0 0 3px}
+.pain-num{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--red);margin-bottom:8px}
+.pain-title{font-size:15px;font-weight:600;color:var(--text);margin-bottom:6px}
+.pain-body{font-size:13px;color:var(--text2);line-height:1.55}
+.pain-loss{margin-top:10px;display:inline-block;background:var(--red-bg);color:var(--red);font-size:12px;font-weight:500;padding:3px 10px;border-radius:20px}
+
+/* PRODUCT */
+#product{background:#fff}
+.product-hero{text-align:center;margin-bottom:56px}
+.product-hero .subtitle{margin:0 auto}
+.product-name{font-size:clamp(24px,3vw,38px);font-weight:700;color:var(--blue);margin-bottom:8px}
+.product-tagline{font-size:17px;color:var(--text2);max-width:560px;margin:0 auto}
+
+.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:48px}
+.how-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px}
+.how-num{font-size:28px;font-weight:700;color:var(--blue);margin-bottom:10px;line-height:1}
+.how-title{font-size:15px;font-weight:600;color:var(--text);margin-bottom:6px}
+.how-body{font-size:13px;color:var(--text2);line-height:1.55}
+
+/* ORG CHART */
+#org{background:var(--bg2)}
+.org-intro{font-size:15px;color:var(--text2);margin-bottom:32px;max-width:640px;line-height:1.6}
+.org-wrap{display:flex;flex-direction:column;align-items:center}
+.owner-box{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:14px 20px;text-align:center;min-width:200px;margin-bottom:0}
+.owner-avatar{width:36px;height:36px;border-radius:50%;background:var(--blue-bg);display:flex;align-items:center;justify-content:center;margin:0 auto 8px;font-size:13px;font-weight:600;color:var(--blue)}
+.owner-name{font-size:14px;font-weight:600;color:var(--text);margin-bottom:2px}
+.owner-sub{font-size:11px;color:var(--text3)}
+.v-line{width:2px;height:20px;background:var(--border);margin:0 auto}
+.h-connector{width:80%;height:2px;background:var(--border);margin:0 auto}
+.dept-row{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;width:100%;margin-top:0}
+
+.dept-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;cursor:pointer;transition:border-color .15s;position:relative}
+.dept-card:hover{border-color:#aaa}
+.dept-card.open{border-color:var(--blue);border-width:1.5px}
+.dept-head{padding:10px 10px 8px;display:flex;align-items:flex-start;gap:7px}
+.dept-icon{width:26px;height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;margin-top:1px}
+.dept-info{flex:1;min-width:0}
+.dept-name{font-size:12px;font-weight:600;color:var(--text);margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dept-role{font-size:10px;color:var(--text3);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dept-badge{display:flex;align-items:center;gap:3px;padding:0 10px 8px}
+.badge-dot{width:5px;height:5px;border-radius:50%;background:var(--red);flex-shrink:0}
+.badge-txt{font-size:10px;color:var(--red);font-weight:500}
+.badge-chev{margin-left:auto;font-size:12px;color:var(--text3);transition:transform .25s;line-height:1}
+.badge-chev.open{transform:rotate(180deg)}
+
+.dept-panel{overflow:hidden;max-height:0;transition:max-height .35s ease}
+.dept-panel.open{max-height:900px}
+.dept-panel-inner{border-top:1px solid var(--border);padding:12px}
+.panel-section{margin-bottom:12px}
+.panel-section:last-child{margin-bottom:0}
+.panel-label{font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px;display:flex;align-items:center;gap:4px}
+.panel-label.func{color:#1a4fbb}
+.panel-label.risk{color:#b52a2a}
+.panel-label.sol{color:#1a6b3a}
+.plabel-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0}
+.pdot-blue{background:#1a4fbb}
+.pdot-red{background:#b52a2a}
+.pdot-green{background:#1a6b3a}
+.func-list{display:flex;flex-direction:column;gap:3px}
+.func-item{font-size:11px;color:var(--text2);padding-left:10px;position:relative;line-height:1.4}
+.func-item::before{content:"—";position:absolute;left:0;color:var(--text3);font-size:10px;top:1px}
+.risk-box{background:var(--red-bg);border-radius:8px;padding:9px 11px}
+.risk-title{font-size:11px;font-weight:600;color:var(--red);margin-bottom:3px}
+.risk-body{font-size:11px;color:var(--text2);line-height:1.45}
+.sol-box{background:var(--green-bg);border-radius:8px;padding:9px 11px}
+.sol-title{font-size:11px;font-weight:600;color:var(--green);margin-bottom:3px}
+.sol-body{font-size:11px;color:var(--text2);line-height:1.45}
+
+/* HOW IT WORKS */
+#how{background:#fff}
+.flow-wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:40px;position:relative}
+.flow-wrap::before{content:'';position:absolute;top:28px;left:16.5%;right:16.5%;height:2px;background:var(--border);z-index:0}
+.flow-step{text-align:center;padding:0 16px;position:relative;z-index:1}
+.flow-icon{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:18px;font-weight:700;background:#fff;border:2px solid var(--border)}
+.flow-icon.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.flow-step-title{font-size:14px;font-weight:600;color:var(--text);margin-bottom:6px}
+.flow-step-body{font-size:12px;color:var(--text2);line-height:1.5}
+
+.wa-demo{background:var(--bg2);border-radius:var(--radius-lg);padding:20px;margin-top:40px}
+.wa-demo-label{font-size:12px;font-weight:500;color:var(--text3);margin-bottom:14px;display:flex;align-items:center;gap:6px}
+.wa-demo-label::before{content:'';width:8px;height:8px;border-radius:50%;background:#25D366;display:inline-block}
+.wa-messages{display:flex;flex-direction:column;gap:10px}
+.wa-row{display:flex;gap:12px;align-items:flex-start}
+.wa-row.owner{flex-direction:row-reverse}
+.wa-avatar{width:30px;height:30px;border-radius:50%;background:var(--blue-bg);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:var(--blue);flex-shrink:0}
+.wa-avatar.green{background:var(--teal-bg);color:var(--teal)}
+.wa-bubble-out{background:#fff;border:1px solid var(--border);border-radius:10px;padding:9px 12px;max-width:380px}
+.wa-bubble-in{background:#DCF8C6;border-radius:10px;padding:9px 12px;max-width:380px}
+.wa-name{font-size:10px;font-weight:600;color:var(--blue);margin-bottom:3px}
+.wa-name.green{color:var(--teal)}
+.wa-text{font-size:12px;color:#1a1a1a;line-height:1.5}
+.wa-text b{font-weight:600}
+.wa-time{font-size:10px;color:var(--text3);text-align:right;margin-top:4px}
+
+/* DASHBOARD PREVIEW */
+.dashboard-preview{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px;margin-top:32px}
+.dash-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.dash-title{font-size:13px;font-weight:600;color:var(--text)}
+.dash-time{font-size:11px;color:var(--text3)}
+.dash-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.dash-metric{background:#fff;border-radius:8px;padding:10px 12px;border:1px solid var(--border)}
+.dash-metric-label{font-size:10px;color:var(--text3);margin-bottom:4px}
+.dash-metric-value{font-size:18px;font-weight:600;color:var(--text)}
+.dash-metric-delta{font-size:10px;margin-top:2px}
+.delta-up{color:var(--teal)}
+.delta-down{color:var(--red)}
+.dash-alerts{display:flex;flex-direction:column;gap:6px}
+.dash-alert{background:#fff;border-radius:8px;padding:10px 12px;border:1px solid var(--border);display:flex;align-items:flex-start;gap:8px;font-size:12px}
+.alert-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:3px}
+.alert-dot.red{background:var(--red)}
+.alert-dot.amber{background:#e67e00}
+.alert-dot.green{background:var(--teal)}
+.alert-body{color:var(--text2);line-height:1.45}
+.alert-body b{color:var(--text);font-weight:500}
+
+/* PRICING */
+#pricing{background:var(--bg2)}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.pricing-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;position:relative}
+.pricing-card.featured{border:2px solid var(--blue)}
+.featured-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--blue);color:#fff;font-size:11px;font-weight:500;padding:3px 14px;border-radius:20px;white-space:nowrap}
+.pricing-name{font-size:16px;font-weight:600;color:var(--text);margin-bottom:4px}
+.pricing-desc{font-size:12px;color:var(--text3);margin-bottom:16px;line-height:1.4}
+.pricing-price{font-size:28px;font-weight:700;color:var(--blue);margin-bottom:4px}
+.pricing-period{font-size:12px;color:var(--text3);margin-bottom:20px}
+.pricing-features{display:flex;flex-direction:column;gap:8px;margin-bottom:24px}
+.pricing-feature{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--text2)}
+.pricing-feature::before{content:'✓';color:var(--teal);font-weight:700;flex-shrink:0;margin-top:1px}
+.pricing-btn{width:100%;padding:11px;border-radius:var(--radius);font-size:14px;font-weight:500;cursor:pointer;transition:all .15s;border:1px solid var(--border);background:transparent;color:var(--text)}
+.pricing-btn.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+.pricing-btn:hover{opacity:.85}
+
+/* CTA */
+#cta{background:var(--blue);padding:80px 24px}
+#cta h2{color:#fff;font-size:clamp(22px,3vw,36px);margin-bottom:12px}
+#cta .subtitle{color:rgba(255,255,255,.75);margin:0 auto 32px}
+#cta .container{text-align:center}
+.cta-form{display:flex;gap:10px;max-width:440px;margin:0 auto;flex-wrap:wrap;justify-content:center}
+.cta-input{flex:1;min-width:200px;padding:12px 16px;border-radius:var(--radius);border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font-size:14px;outline:none}
+.cta-input::placeholder{color:rgba(255,255,255,.5)}
+.cta-input:focus{border-color:rgba(255,255,255,.6)}
+.cta-submit{background:#fff;color:var(--blue);border:none;padding:12px 24px;border-radius:var(--radius);font-size:14px;font-weight:600;cursor:pointer;transition:opacity .15s;white-space:nowrap}
+.cta-submit:hover{opacity:.9}
+.cta-note{font-size:12px;color:rgba(255,255,255,.5);margin-top:12px}
+
+/* FOOTER */
+footer{background:#1a1a1a;padding:32px 24px;text-align:center}
+.footer-inner{max-width:1000px;margin:0 auto}
+.footer-logo{display:flex;align-items:center;gap:8px;justify-content:center;margin-bottom:10px}
+.footer-logo-badge{width:28px;height:28px;background:var(--blue);border-radius:7px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:12px}
+.footer-logo-name{font-size:14px;font-weight:600;color:#fff}
+.footer-text{font-size:12px;color:#666;margin-bottom:4px}
+.footer-note{font-size:11px;color:#444}
+
+/* SUCCESS */
+.success-msg{display:none;background:var(--green-bg);border:1px solid var(--teal);border-radius:var(--radius);padding:14px 18px;text-align:center;font-size:14px;color:var(--teal);font-weight:500;max-width:440px;margin:10px auto 0}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .5s ease,transform .5s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* MOBILE */
+@media(max-width:768px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-card{display:none}
+  .pain-grid{grid-template-columns:1fr}
+  .how-grid{grid-template-columns:1fr}
+  .dept-row{grid-template-columns:repeat(2,1fr)}
+  .flow-wrap{grid-template-columns:1fr}
+  .flow-wrap::before{display:none}
+  .dash-metrics{grid-template-columns:repeat(2,1fr)}
+  .pricing-grid{grid-template-columns:1fr}
+  .nav-links{display:none}
+  .wa-messages{gap:8px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">
+      <div class="nav-logo-badge">САК</div>
+      <span class="nav-logo-name">S.A.K Agency</span>
+    </div>
+    <div class="nav-links">
+      <a href="#pain" onclick="scroll(event,'pain')">Проблемы</a>
+      <a href="#product" onclick="scroll(event,'product')">Продукт</a>
+      <a href="#org" onclick="scroll(event,'org')">Архитектура</a>
+      <a href="#pricing" onclick="scroll(event,'pricing')">Стоимость</a>
+    </div>
+    <button class="nav-cta" onclick="scrollTo('cta')">Бесплатный аудит</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-highlight">Для частных клиник Казахстана</div>
+        <h1>Цифровой директор для вашей клиники</h1>
+        <p class="subtitle">Следит за каждым отделом 24/7. Пишет команде что делать. Показывает вам всю картину — без совещаний и без Excel.</p>
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="scrollTo('cta')">Начать бесплатно</button>
+          <button class="btn-secondary" onclick="scrollTo('org')">Посмотреть как работает</button>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-header">
+          <div class="hero-card-dot"></div>
+          <div class="hero-card-dot"></div>
+          <span class="hero-card-title">САК Аналитик · Telegram · сегодня 08:14</span>
+        </div>
+        <div class="hero-card-body">
+          <div class="tg-msg">
+            <div class="tg-from">Обзор за вчера</div>
+            <div class="tg-text">Маркетинг <span class="good">↑ норма</span> · Продажи <span class="bad">↓ внимание</span> · Финансы <span class="good">↑ норма</span></div>
+          </div>
+          <div class="tg-msg">
+            <div class="tg-from">Главное отклонение</div>
+            <div class="tg-text"><b>Конверсия продаж упала с 22% до 9%.</b> Менеджер Айгерим из 14 КП закрыла 1. Аналитик уже написал ей задачу.</div>
+            <div class="tg-time">08:14</div>
+          </div>
+          <div class="tg-msg">
+            <div class="tg-from">Рекомендация дня</div>
+            <div class="tg-text">Позвоните Айгерим до обеда. Скорее всего проблема в дожиме — нужно 10 минут чтобы разобраться.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAIN -->
+<section id="pain">
+  <div class="container reveal">
+    <div class="eyebrow">Почему это важно</div>
+    <h2>Клиника работает. Деньги — непонятно где.</h2>
+    <p class="pain-intro">Пациенты идут, врачи заняты, реклама крутится. Но в конце месяца смотришь на счёт — и что-то не сходится. Вот почему это происходит.</p>
+    <div class="pain-grid">
+      <div class="pain-card">
+        <div class="pain-num">Боль 01</div>
+        <div class="pain-title">Реклама есть — заявок нет</div>
+        <div class="pain-body">Instagram крутится, охваты большие, таргетолог показывает красивые цифры. Но почему записей мало — никто объяснить не может. Лиды нецелевые? Или администратор не отвечает вовремя?</div>
+        <span class="pain-loss">Деньги сгорают без результата</span>
+      </div>
+      <div class="pain-card">
+        <div class="pain-num">Боль 02</div>
+        <div class="pain-title">Лиды теряются в WhatsApp</div>
+        <div class="pain-body">Пациент написал — администратор ответил через 3 часа. Или вообще не ответил. История в личном телефоне. Уволилась — унесла с собой. В CRM пусто.</div>
+        <span class="pain-loss">Каждый потерянный лид = деньги конкуренту</span>
+      </div>
+      <div class="pain-card">
+        <div class="pain-num">Боль 03</div>
+        <div class="pain-title">Управление по ощущениям</div>
+        <div class="pain-body">Что реально происходит в клинике — узнаёте на планёрках. Данные в Excel, в 1С, в Битриксе — все отдельно. Чтобы собрать картину уходит полдня. К тому моменту она уже устарела.</div>
+        <span class="pain-loss">Решения принимаются вслепую</span>
+      </div>
+      <div class="pain-card">
+        <div class="pain-num">Боль 04</div>
+        <div class="pain-title">Всё держится на людях</div>
+        <div class="pain-body">Один хороший администратор уходит — и продажи падают. Один маркетолог заболел — реклама встала. Система не работает без конкретных людей. Масштабироваться невозможно.</div>
+        <span class="pain-loss">Бизнес уязвим и не масштабируется</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCT -->
+<section id="product">
+  <div class="container reveal">
+    <div class="product-hero">
+      <div class="eyebrow">Наш продукт</div>
+      <div class="product-name">Цифровой директор</div>
+      <p class="product-tagline">Не набор инструментов. Одна роль — следит за бизнесом вместо вас, пишет команде что делать, показывает вам картину целиком.</p>
+    </div>
+    <div class="how-grid">
+      <div class="how-card">
+        <div class="how-num">01</div>
+        <div class="how-title">Подключается к тому что есть</div>
+        <div class="how-body">Google Ads, Instagram, WhatsApp, Битрикс24, 1С — всё что у вас уже работает. Ничего менять не нужно. Просто даёте доступ.</div>
+      </div>
+      <div class="how-card">
+        <div class="how-num">02</div>
+        <div class="how-title">Следит сам — 24/7</div>
+        <div class="how-body">Знает норму по каждому показателю. Замечает отклонение раньше чем вы. Объясняет не просто что, а почему — и что с этим делать.</div>
+      </div>
+      <div class="how-card">
+        <div class="how-num">03</div>
+        <div class="how-title">Пишет команде — вы видите всё</div>
+        <div class="how-body">Специалист получает задачу в WhatsApp от имени клиники. Вы в панели видите всю картину и что уже отправлено команде. Без совещаний.</div>
+      </div>
+    </div>
+
+    <!-- Dashboard preview -->
+    <div class="dashboard-preview">
+      <div class="dash-header">
+        <span class="dash-title">Панель владельца — Клиника Медицина</span>
+        <span class="dash-time">обновлено сегодня в 09:02</span>
+      </div>
+      <div class="dash-metrics">
+        <div class="dash-metric">
+          <div class="dash-metric-label">Выручка за месяц</div>
+          <div class="dash-metric-value">4,2 млн ₸</div>
+          <div class="dash-metric-delta delta-up">↑ 8% к прошлому</div>
+        </div>
+        <div class="dash-metric">
+          <div class="dash-metric-label">Новых пациентов</div>
+          <div class="dash-metric-value">87</div>
+          <div class="dash-metric-delta delta-up">↑ 12 к норме</div>
+        </div>
+        <div class="dash-metric">
+          <div class="dash-metric-label">Конверсия продаж</div>
+          <div class="dash-metric-value">9%</div>
+          <div class="dash-metric-delta delta-down">↓ норма 22%</div>
+        </div>
+        <div class="dash-metric">
+          <div class="dash-metric-label">Стоимость лида</div>
+          <div class="dash-metric-value">3 200 ₸</div>
+          <div class="dash-metric-delta delta-down">↑ выросла за 2 мес.</div>
+        </div>
+      </div>
+      <div class="dash-alerts">
+        <div class="dash-alert">
+          <div class="alert-dot red"></div>
+          <div class="alert-body"><b>Продажи:</b> Конверсия Айгерим упала до 9% — из 14 КП закрыта 1. Аналитик отправил ей задачу в 08:15.</div>
+        </div>
+        <div class="dash-alert">
+          <div class="alert-dot amber"></div>
+          <div class="alert-body"><b>Маркетинг:</b> CPL вырос на 18% за 2 месяца. Аудитория Instagram стареет — средний возраст лида 44 года vs норма 32. Задача таргетологу отправлена.</div>
+        </div>
+        <div class="dash-alert">
+          <div class="alert-dot green"></div>
+          <div class="alert-body"><b>Финансы:</b> Выручка в норме. Маржа по терапии держится на 34%. Всё в порядке.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORG CHART -->
+<section id="org">
+  <div class="container reveal">
+    <div class="eyebrow">Архитектура вашего бизнеса</div>
+    <h2>Нажмите на любой отдел</h2>
+    <p class="org-intro">Посмотрите где в типичной клинике тонко и рвётся — и как Цифровой директор это закрывает.</p>
+    <div class="org-wrap">
+      <div class="owner-box">
+        <div class="owner-avatar">СБ</div>
+        <div class="owner-name">Собственник / CEO</div>
+        <div class="owner-sub">Стратегия и контроль</div>
+      </div>
+      <div class="v-line"></div>
+      <div class="h-connector"></div>
+      <div class="dept-row" id="deptRow"></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="container reveal">
+    <div class="eyebrow">Как работает система</div>
+    <h2>От данных до действия — автоматически</h2>
+    <div class="flow-wrap">
+      <div class="flow-step">
+        <div class="flow-icon active">1</div>
+        <div class="flow-step-title">Данные собираются</div>
+        <div class="flow-step-body">Каждые 4 часа система забирает данные из всех источников: реклама, WhatsApp, Битрикс, 1С. Вы ничего не делаете.</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-icon active">2</div>
+        <div class="flow-step-title">ИИ анализирует</div>
+        <div class="flow-step-body">Находит отклонения от нормы. Определяет причину — не просто «конверсия упала», а почему именно. Формулирует действие.</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-icon active">3</div>
+        <div class="flow-step-title">Команда получает задачи</div>
+        <div class="flow-step-body">Каждый специалист получает сообщение в WhatsApp от имени клиники. Вы видите всё в панели. Без совещаний.</div>
+      </div>
+    </div>
+
+    <div class="wa-demo">
+      <div class="wa-demo-label">WhatsApp Business — сообщения от Цифрового директора</div>
+      <div class="wa-messages">
+        <div class="wa-row">
+          <div class="wa-avatar">КМ</div>
+          <div>
+            <div class="wa-bubble-out">
+              <div class="wa-name">Клиника Медицина · Аналитик</div>
+              <div class="wa-text"><b>Айгерим,</b> добрый день. Вчера из 14 отправленных КП закрыла 1 — конверсия 7%, норма 22%. Рекомендую позвонить клиентам из списка и уточнить возражения. Список во вложении.</div>
+              <div class="wa-time">08:15</div>
+            </div>
+          </div>
+        </div>
+        <div class="wa-row">
+          <div class="wa-avatar">КМ</div>
+          <div>
+            <div class="wa-bubble-out">
+              <div class="wa-name">Клиника Медицина · Аналитик</div>
+              <div class="wa-text"><b>Бауыржан,</b> вчерашний креатив Instagram — CTR 0.4% при норме 1.8%. Аудитория 45+ не конвертирует. Сузь возраст до 28–40 лет и запусти A/B тест с новым заголовком.</div>
+              <div class="wa-time">08:16</div>
+            </div>
+          </div>
+        </div>
+        <div class="wa-row owner">
+          <div class="wa-avatar green">ВЫ</div>
+          <div>
+            <div class="wa-bubble-in">
+              <div class="wa-name green">Владелец — панель</div>
+              <div class="wa-text">Открываете панель в любое время — видите всю картину и что уже отправлено команде. Ничего спрашивать не нужно.</div>
+              <div class="wa-time">в любой момент</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="container reveal">
+    <div class="eyebrow">Стоимость</div>
+    <h2>Один продукт — три уровня</h2>
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <div class="pricing-name">Старт</div>
+        <div class="pricing-desc">Для небольшой клиники на 3–5 врачей</div>
+        <div class="pricing-price">от 80 000 ₸</div>
+        <div class="pricing-period">в месяц · после бесплатного аудита</div>
+        <div class="pricing-features">
+          <div class="pricing-feature">Подключение до 3 источников данных</div>
+          <div class="pricing-feature">Дашборд владельца в реальном времени</div>
+          <div class="pricing-feature">Утренний дайджест в Telegram</div>
+          <div class="pricing-feature">WhatsApp-уведомления для 2 сотрудников</div>
+          <div class="pricing-feature">Настройка за 2 недели</div>
+        </div>
+        <button class="pricing-btn" onclick="scrollTo('cta')">Начать</button>
+      </div>
+      <div class="pricing-card featured">
+        <div class="featured-badge">Популярный</div>
+        <div class="pricing-name">Бизнес</div>
+        <div class="pricing-desc">Для клиники с несколькими направлениями</div>
+        <div class="pricing-price">от 150 000 ₸</div>
+        <div class="pricing-period">в месяц · после бесплатного аудита</div>
+        <div class="pricing-features">
+          <div class="pricing-feature">Подключение до 6 источников данных</div>
+          <div class="pricing-feature">Полный дашборд по всем отделам</div>
+          <div class="pricing-feature">Утренний дайджест + алерты при отклонениях</div>
+          <div class="pricing-feature">WhatsApp для всей команды</div>
+          <div class="pricing-feature">Интеграция с Битрикс24 и 1С</div>
+          <div class="pricing-feature">Поддержка 5 дней в неделю</div>
+        </div>
+        <button class="pricing-btn primary" onclick="scrollTo('cta')">Начать</button>
+      </div>
+      <div class="pricing-card">
+        <div class="pricing-name">Сеть</div>
+        <div class="pricing-desc">Для сети из нескольких филиалов</div>
+        <div class="pricing-price">Индивидуально</div>
+        <div class="pricing-period">обсуждается после аудита</div>
+        <div class="pricing-features">
+          <div class="pricing-feature">Все источники данных без ограничений</div>
+          <div class="pricing-feature">Сравнительная аналитика по филиалам</div>
+          <div class="pricing-feature">Кастомные метрики под вашу специфику</div>
+          <div class="pricing-feature">Выделенный менеджер</div>
+          <div class="pricing-feature">SLA и поддержка 7 дней в неделю</div>
+        </div>
+        <button class="pricing-btn" onclick="scrollTo('cta')">Обсудить</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="container">
+    <div class="eyebrow" style="color:rgba(255,255,255,.6)">Первый шаг</div>
+    <h2>Бесплатный аудит за 30 минут</h2>
+    <p class="subtitle">Смотрим какие системы у вас работают. Показываем где прямо сейчас утекают деньги. Никаких обязательств — просто разговор.</p>
+    <div class="cta-form">
+      <input class="cta-input" id="ctaPhone" type="text" placeholder="Ваш номер WhatsApp">
+      <button class="cta-submit" onclick="submitCTA()">Записаться</button>
+    </div>
+    <div class="success-msg" id="successMsg">Отлично! Мы напишем вам в WhatsApp в течение часа.</div>
+    <p class="cta-note">Данные остаются в Казахстане · Закон РК о персональных данных соблюдён</p>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <div class="footer-logo-badge">САК</div>
+      <span class="footer-logo-name">S.A.K Agency</span>
+    </div>
+    <p class="footer-text">Цифровой директор для бизнеса Казахстана</p>
+    <p class="footer-note">© 2026 SAK Agency · Алматы, Казахстан</p>
+  </div>
+</footer>
+
+<script>
+function scrollTo(id){
+  const el=document.getElementById(id);
+  if(el)el.scrollIntoView({behavior:'smooth'});
+}
+function scroll(e,id){
+  e.preventDefault();scrollTo(id);
+}
+function submitCTA(){
+  const v=document.getElementById('ctaPhone').value.trim();
+  if(!v){document.getElementById('ctaPhone').focus();return;}
+  document.getElementById('ctaPhone').disabled=true;
+  document.querySelector('.cta-submit').disabled=true;
+  document.getElementById('successMsg').style.display='block';
+}
+
+// Scroll reveal
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// Org chart data
+const depts=[
+  {id:'marketing',letter:'М',color:'#deeaff',lc:'#1a4fbb',name:'Маркетинг',role:'Привлечение пациентов',
+    funcs:['Реклама: Google Ads, Instagram','Ведение соцсетей клиники','Продвижение на 2GIS и Яндекс Картах','Работа с блогерами и отзывами'],
+    riskT:'Красивые цифры — нет записей',
+    riskB:'Охваты огромные, таргетолог отчитывается. Но записей нет. Лиды нецелевые? Или администратор не дожимает? Никто не знает.',
+    solT:'Связываем рекламу с реальными записями',
+    solB:'Аналитик сопоставляет расходы на рекламу с реальными записями. Утром пишет: «Instagram дал 340 лидов, записались 12. Проблема не в рекламе — в обработке.»'},
+  {id:'sales',letter:'П',color:'#eeedfe',lc:'#3c3489',name:'Продажи',role:'Запись и обработка заявок',
+    funcs:['Обработка обращений из WhatsApp','Запись пациентов на приём','Напоминания и подтверждения','Работа с отказами'],
+    riskT:'Лиды теряются в личных телефонах',
+    riskB:'Пациент написал — администратор ответил через 3 часа с личного номера. Уволилась — история ушла. В CRM пусто. В Казахстане 80% лидов через WhatsApp.',
+    solT:'Все обращения в одном месте',
+    solB:'AI-агент: любое сообщение из WA → карточка в CRM автоматически. История сохраняется. Автоответ в нерабочее время. Ни один лид не пропадает.'},
+  {id:'finance',letter:'Б',color:'#fff5e0',lc:'#7a4800',name:'Бухгалтерия',role:'Финансы и учёт',
+    funcs:['Выставление счетов пациентам','Учёт в 1С: приход и расход','Расчёт зарплат врачей','Отчётность и налоги'],
+    riskT:'Данные вносятся вручную с задержкой',
+    riskB:'Оплата прошла — бухгалтер узнаёт через день. Менеджер вручную переносит данные. Ошибки, дубли. Реальная картина финансов всегда запаздывает.',
+    solT:'Оплата прошла — 1С обновилась сразу',
+    solB:'Синхронизация CRM и 1С автоматически. Как только пациент оплатил — данные обновлены везде. Бухгалтер не тратит время на ввод вручную.'},
+  {id:'warehouse',letter:'О',color:'#e2f4ee',lc:'#085041',name:'Операции',role:'Расходники, оборудование',
+    funcs:['Учёт расходных материалов','Заказы у поставщиков','Контроль оборудования','Соблюдение норм СЭС'],
+    riskT:'Расходники заканчиваются неожиданно',
+    riskB:'Стоматолог в середине приёма обнаруживает что закончились материалы. Заказ не сделали вовремя. Приём срывается, пациент недоволен.',
+    solT:'Предупреждение за 7 дней до окончания',
+    solB:'Аналитик отслеживает расход материалов и пишет ответственному: «Анестетик закончится через 5 дней при текущем потреблении — сделайте заказ сегодня.»'},
+  {id:'analytics',letter:'А',color:'#fcebeb',lc:'#791f1f',name:'Аналитика',role:'Данные для решений',
+    funcs:['Сбор отчётов из всех систем','Сводная таблица в Excel','Подготовка данных для владельца','Отслеживание KPI врачей'],
+    riskT:'Отчёт готов — уже устарел',
+    riskB:'Чтобы собрать сводный отчёт — полдня работы. К моменту готовности данные уже не актуальны. Битрикс показывает что. Никто не объясняет почему.',
+    solT:'Живая картина + объяснение причин',
+    solB:'Все данные в реальном времени в одном дашборде. ИИ каждое утро присылает не цифры — а причину отклонения и одно конкретное действие.'},
+  {id:'mgmt',letter:'У',color:'#f1efe8',lc:'#444441',name:'Управление',role:'Контроль и стратегия',
+    funcs:['Принятие операционных решений','Контроль показателей отделов','Распределение рекламного бюджета','Оценка эффективности команды'],
+    riskT:'Решения принимаются по интуиции',
+    riskB:'Собственник не видит полной картины в одном месте. Маркетинг говорит одно, продажи другое. Кто из врачей приносит прибыль — непонятно.',
+    solT:'Один экран — полная картина',
+    solB:'Утром в Telegram: ключевые метрики всех отделов, где отклонение, почему, что уже сделано. 3 минуты — и ты знаешь всё о своей клинике.'},
+];
+
+const row=document.getElementById('deptRow');
+let openId=null;
+
+depts.forEach(d=>{
+  const col=document.createElement('div');
+  col.style.cssText='display:flex;flex-direction:column;align-items:center;';
+
+  const vl=document.createElement('div');
+  vl.style.cssText='width:2px;height:18px;background:#e0ddd6;';
+  col.appendChild(vl);
+
+  const card=document.createElement('div');
+  card.className='dept-card';
+  card.id='card_'+d.id;
+  card.innerHTML=`
+    <div class="dept-head" onclick="toggleDept('${d.id}')">
+      <div class="dept-icon" style="background:${d.color};color:${d.lc}">${d.letter}</div>
+      <div class="dept-info">
+        <div class="dept-name">${d.name}</div>
+        <div class="dept-role">${d.role}</div>
+      </div>
+    </div>
+    <div class="dept-badge" onclick="toggleDept('${d.id}')">
+      <div class="badge-dot"></div>
+      <span class="badge-txt">узкое место</span>
+      <span class="badge-chev" id="chev_${d.id}">▾</span>
+    </div>
+    <div class="dept-panel" id="panel_${d.id}">
+      <div class="dept-panel-inner">
+        <div class="panel-section">
+          <div class="panel-label func"><div class="plabel-dot pdot-blue"></div>Зона ответственности</div>
+          <div class="func-list">${d.funcs.map(f=>`<div class="func-item">${f}</div>`).join('')}</div>
+        </div>
+        <div class="panel-section">
+          <div class="panel-label risk"><div class="plabel-dot pdot-red"></div>Узкие места</div>
+          <div class="risk-box"><div class="risk-title">${d.riskT}</div><div class="risk-body">${d.riskB}</div></div>
+        </div>
+        <div class="panel-section">
+          <div class="panel-label sol"><div class="plabel-dot pdot-green"></div>Решение</div>
+          <div class="sol-box"><div class="sol-title">${d.solT}</div><div class="sol-body">${d.solB}</div></div>
+        </div>
+      </div>
+    </div>
+  `;
+  col.appendChild(card);
+  row.appendChild(col);
+});
+
+function toggleDept(id){
+  const panel=document.getElementById('panel_'+id);
+  const chev=document.getElementById('chev_'+id);
+  const card=document.getElementById('card_'+id);
+  if(openId&&openId!==id){
+    document.getElementById('panel_'+openId).style.maxHeight='0';
+    const pc=document.getElementById('chev_'+openId);
+    if(pc)pc.classList.remove('open');
+    document.getElementById('card_'+openId).classList.remove('open');
+  }
+  if(openId===id){
+    panel.style.maxHeight='0';
+    chev.classList.remove('open');
+    card.classList.remove('open');
+    openId=null;
+  } else {
+    panel.style.maxHeight='900px';
+    chev.classList.add('open');
+    card.classList.add('open');
+    openId=id;
+  }
+}
+</script>
+</body>
+</html>
